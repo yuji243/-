@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>訪問看護 加算リファレンス｜おうちのカンゴ 四ツ谷支所</title>
+<style>
+:root {
+  --medical-primary: #0d7377;
+  --medical-light: #e8f5f5;
+  --medical-mid: #14a085;
+  --medical-dark: #0a5a5d;
+  --care-primary: #2e7d32;
+  --care-light: #e8f5e9;
+  --care-mid: #43a047;
+  --care-dark: #1b5e20;
+  --new2026: #7b1fa2;
+  --new2024: #1565c0;
+  --delivery: #e65100;
+  --bg: #f5f7fa;
+  --card-bg: #ffffff;
+  --text: #2c3e50;
+  --text-sub: #546e7a;
+  --border: #e0e6ed;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-lg: 0 4px 20px rgba(0,0,0,0.12);
+  --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6;
+}
+header {
+  background: linear-gradient(135deg, var(--medical-dark) 0%, var(--medical-primary) 60%, var(--care-primary) 100%);
+  color: white; padding: 14px 20px;
+}
+header h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
+header p { font-size: 11px; opacity: 0.85; margin-top: 3px; }
+.tabs { display: flex; background: #fff; border-bottom: 2px solid var(--border); overflow-x: auto; }
+.tab-btn {
+  padding: 12px 18px; font-size: 13px; font-weight: 600; cursor: pointer;
+  border: none; background: none; color: var(--text-sub); white-space: nowrap;
+  border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.2s;
+}
+.tab-btn.active { color: var(--medical-primary); border-bottom-color: var(--medical-primary); }
+.tab-btn:hover { background: var(--medical-light); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.page { padding: 16px; max-width: 1100px; margin: 0 auto; }
+
+/* 検索・フィルタ */
+.search-bar {
+  display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; align-items: center;
+}
+.search-bar input {
+  flex: 1; min-width: 200px; padding: 9px 14px; border: 1.5px solid var(--border);
+  border-radius: 24px; font-size: 14px; outline: none;
+  transition: border-color 0.2s;
+}
+.search-bar input:focus { border-color: var(--medical-primary); }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 6px 13px; font-size: 12px; font-weight: 600; border-radius: 20px;
+  cursor: pointer; border: 1.5px solid var(--border); background: #fff;
+  color: var(--text-sub); transition: all 0.15s;
+}
+.filter-btn.active { background: var(--medical-primary); color: #fff; border-color: var(--medical-primary); }
+.filter-btn.f-care.active { background: var(--care-primary); border-color: var(--care-primary); }
+.filter-btn.f-new2026.active { background: var(--new2026); border-color: var(--new2026); }
+.filter-btn.f-new2024.active { background: var(--new2024); border-color: var(--new2024); }
+.filter-btn.f-delivery.active { background: var(--delivery); border-color: var(--delivery); }
+
+/* カードグリッド */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.card {
+  background: var(--card-bg); border-radius: var(--radius); padding: 14px 16px;
+  border: 1.5px solid var(--border); cursor: pointer; transition: all 0.18s;
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+}
+.card.medical::before { background: var(--medical-primary); }
+.card.care::before { background: var(--care-primary); }
+.card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); border-color: transparent; }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-name { font-size: 13px; font-weight: 700; flex: 1; line-height: 1.4; }
+.badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.badge {
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 10px;
+  white-space: nowrap;
+}
+.badge.medical { background: var(--medical-light); color: var(--medical-dark); }
+.badge.care { background: var(--care-light); color: var(--care-dark); }
+.badge.new2026 { background: #f3e5f5; color: var(--new2026); }
+.badge.new2024 { background: #e3f2fd; color: var(--new2024); }
+.badge.delivery { background: #fff3e0; color: var(--delivery); }
+.card-amount { font-size: 15px; font-weight: 800; margin-top: 6px; }
+.card-amount.medical { color: var(--medical-primary); }
+.card-amount.care { color: var(--care-primary); }
+.card-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+.no-results { text-align: center; padding: 40px; color: var(--text-sub); }
+
+/* 詳細パネル */
+.detail-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  z-index: 100; align-items: center; justify-content: center; padding: 16px;
+}
+.detail-overlay.open { display: flex; }
+.detail-panel {
+  background: #fff; border-radius: 14px; max-width: 600px; width: 100%;
+  max-height: 88vh; overflow-y: auto; padding: 24px; position: relative;
+  box-shadow: var(--shadow-lg);
+}
+.detail-close {
+  position: absolute; top: 14px; right: 16px; background: var(--border);
+  border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer;
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+}
+.detail-close:hover { background: #cfd8dc; }
+.detail-title { font-size: 18px; font-weight: 800; padding-right: 40px; line-height: 1.4; }
+.detail-amount {
+  font-size: 24px; font-weight: 900; margin: 10px 0;
+}
+.detail-amount.medical { color: var(--medical-primary); }
+.detail-amount.care { color: var(--care-primary); }
+.detail-sec { margin-top: 16px; }
+.detail-sec h3 { font-size: 12px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.detail-sec ul { padding-left: 16px; }
+.detail-sec li { font-size: 13px; margin-bottom: 4px; }
+.detail-note {
+  background: #fff8e1; border-left: 3px solid #ffc107; padding: 10px 12px;
+  border-radius: 0 6px 6px 0; font-size: 12px; margin-top: 12px; color: #5d4037;
+}
+.detail-source { font-size: 11px; color: var(--text-sub); margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+
+/* 対照表 */
+.compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.compare-table th {
+  padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 700;
+  border-bottom: 2px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 1;
+}
+.compare-table th.medical { color: var(--medical-dark); background: var(--medical-light); }
+.compare-table th.care { color: var(--care-dark); background: var(--care-light); }
+.compare-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.compare-table tr:hover td { background: var(--bg); }
+.compare-table .amount { font-weight: 700; }
+.compare-table .amount.medical { color: var(--medical-primary); }
+.compare-table .amount.care { color: var(--care-primary); }
+.compare-table .none { color: #aaa; font-style: italic; font-size: 12px; }
+.compare-group-head td {
+  background: #f0f4f8; font-weight: 700; font-size: 12px;
+  color: var(--text-sub); padding: 6px 14px;
+}
+.table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1.5px solid var(--border); }
+
+/* チェックリスト */
+.checklist { display: flex; flex-direction: column; gap: 10px; }
+.check-item {
+  background: #fff; border-radius: var(--radius); border: 1.5px solid var(--border);
+  padding: 12px 16px; display: flex; gap: 12px; align-items: flex-start;
+  cursor: pointer; transition: all 0.15s;
+}
+.check-item.checked { background: #f1f8f1; border-color: var(--care-mid); opacity: 0.7; }
+.check-item input[type=checkbox] { width: 18px; height: 18px; cursor: pointer; flex-shrink: 0; margin-top: 2px; accent-color: var(--care-primary); }
+.check-label { flex: 1; }
+.check-label strong { display: block; font-size: 14px; }
+.check-label .check-amount { font-size: 13px; font-weight: 700; color: var(--medical-primary); }
+.check-label .check-cond { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+.check-counter {
+  background: var(--medical-light); border-radius: 10px; padding: 12px 20px;
+  display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.check-counter .count { font-size: 28px; font-weight: 900; color: var(--medical-primary); }
+.check-counter .count-label { font-size: 13px; color: var(--text-sub); }
+.reset-btn {
+  margin-left: auto; padding: 8px 16px; background: var(--medical-primary); color: #fff;
+  border: none; border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 700;
+}
+.reset-btn:hover { background: var(--medical-dark); }
+.check-section-head {
+  font-size: 12px; font-weight: 700; color: var(--text-sub); text-transform: uppercase;
+  letter-spacing: 0.5px; margin-top: 18px; margin-bottom: 6px; padding-left: 4px;
+}
+/* 算定要件サブチェックボックス */
+.check-item-head { display:flex; align-items:flex-start; gap:12px; width:100%; }
+.check-expand-btn {
+  margin-left:auto; flex-shrink:0; background:none; border:1.5px solid var(--border);
+  border-radius:12px; padding:3px 11px; font-size:11px; cursor:pointer;
+  color:var(--text-sub); white-space:nowrap; transition:all 0.15s;
+}
+.check-expand-btn:hover { background:var(--medical-light); border-color:var(--medical-primary); color:var(--medical-primary); }
+.check-expand-btn.open { background:var(--medical-light); border-color:var(--medical-primary); color:var(--medical-primary); }
+.req-progress { font-size:11px; color:var(--text-sub); display:inline-block; margin-top:3px; }
+.req-progress.done { color:var(--care-primary); font-weight:700; }
+.check-reqs {
+  display:none; margin-top:10px; padding-top:10px;
+  border-top:1px dashed var(--border);
+}
+.check-reqs.open { display:block; }
+.sub-checklist { display:flex; flex-direction:column; gap:6px; }
+.sub-check-item {
+  display:flex; gap:8px; align-items:flex-start; cursor:pointer;
+  padding:5px 8px; border-radius:6px; transition:background 0.1s;
+}
+.sub-check-item:hover { background:var(--bg); }
+.sub-check-item input[type=checkbox] {
+  width:15px; height:15px; flex-shrink:0; margin-top:2px; cursor:pointer;
+  accent-color:var(--medical-primary);
+}
+.sub-check-item.care input[type=checkbox] { accent-color:var(--care-primary); }
+.sub-check-label { font-size:12px; line-height:1.5; color:var(--text); }
+.sub-check-item.req-done .sub-check-label { color:var(--text-sub); text-decoration:line-through; }
+
+/* 届出タブ */
+.delivery-section { margin-bottom: 24px; }
+.delivery-section h3 {
+  font-size: 15px; font-weight: 800; padding: 10px 16px; border-radius: 8px 8px 0 0;
+  color: white;
+}
+.delivery-section h3.medical { background: var(--medical-primary); }
+.delivery-section h3.care { background: var(--care-primary); }
+.delivery-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.delivery-table th {
+  background: #f8fafc; padding: 8px 14px; text-align: left;
+  font-size: 12px; font-weight: 700; border-bottom: 1.5px solid var(--border);
+}
+.delivery-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.delivery-table tr:last-child td { border-bottom: none; }
+.delivery-table .d-badge {
+  font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px;
+  display: inline-block;
+}
+.delivery-table .d-badge.new2026 { background: #f3e5f5; color: var(--new2026); }
+.delivery-table .d-badge.new2024 { background: #e3f2fd; color: var(--new2024); }
+.delivery-table .d-badge.revised { background: #fff3e0; color: var(--delivery); }
+.delivery-wrap { border: 1.5px solid var(--border); border-radius: 0 0 8px 8px; overflow: hidden; }
+
+footer {
+  text-align: center; padding: 16px; font-size: 11px; color: var(--text-sub);
+  border-top: 1px solid var(--border); margin-top: 24px;
+}
+@media(max-width:600px){
+  .cards-grid { grid-template-columns: 1fr; }
+  header h1 { font-size: 16px; }
+  .tab-btn { padding: 10px 12px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏠 訪問看護 加算リファレンス｜おうちのカンゴ 四ツ谷支所</h1>
+  <p>医療保険＝令和8年（2026年）6月施行改定　|　介護保険＝令和6年（2024年）4月改定　|　オフライン動作版</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('list',this)">📋 加算一覧</button>
+  <button class="tab-btn" onclick="switchTab('compare',this)">⚖️ 医療・介護 対照表</button>
+  <button class="tab-btn" onclick="switchTab('checklist',this)">✅ 算定漏れチェック</button>
+  <button class="tab-btn" onclick="switchTab('delivery',this)">📝 届出が必要な加算</button>
+</div>
+
+<!-- ======== TAB1: 加算一覧 ======== -->
+<div id="tab-list" class="tab-content active">
+  <div class="page">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="🔍 加算名・キーワードで検索..." oninput="applyFilters()">
+    </div>
+    <div class="filters">
+      <button class="filter-btn" onclick="toggleFilter(this,'all')">すべて</button>
+      <button class="filter-btn" onclick="toggleFilter(this,'medical')">🩺 医療保険</button>
+      <button class="filter-btn f-care" onclick="toggleFilter(this,'care')">🏡 介護保険</button>
+      <button class="filter-btn f-new2026" onclick="toggleFilter(this,'new2026')">★ 2026新設</button>
+      <button class="filter-btn f-new2024" onclick="toggleFilter(this,'new2024')">★ 2024新設</button>
+      <button class="filter-btn f-delivery" onclick="toggleFilter(this,'delivery')">📝 届出要</button>
+    </div>
+    <div class="cards-grid" id="cardsGrid"></div>
+    <div class="no-results" id="noResults" style="display:none">該当する加算が見つかりませんでした</div>
+  </div>
+</div>
+
+<!-- ======== TAB2: 対照表 ======== -->
+<div id="tab-compare" class="tab-content">
+  <div class="page">
+    <p style="margin-bottom:12px;font-size:13px;color:var(--text-sub)">同じ目的の加算を医療保険（ティール）・介護保険（グリーン）で対照して表示しています。</p>
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="width:18%">目的・区分</th>
+            <th class="medical" style="width:40%">🩺 医療保険（令和8年改定）</th>
+            <th class="care" style="width:40%">🏡 介護保険（令和6年改定）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="compare-group-head"><td colspan="3">▍ 緊急対応</td></tr>
+          <tr>
+            <td>緊急時訪問</td>
+            <td><span class="amount medical">緊急訪問看護加算 2,650円/月1回</span><br><small>24時間対応体制加算算定事業所が算定（届出要）</small></td>
+            <td><span class="amount care">緊急時訪問看護加算Ⅰ 600単位/月<br>緊急時訪問看護加算Ⅱ 574単位/月</span><br><small>Ⅰ＝24時間対応・複数ST連携あり、Ⅱ＝通常</small></td>
+          </tr>
+          <tr class="compare-group-head"><td colspan="3">▍ 重症管理・特別管理</td></tr>
+          <tr>
+            <td>特別管理</td>
+            <td><span class="amount medical">特別管理加算(Ⅰ) 5,000円/月<br>特別管理加算(Ⅱ) 2,500円/月</span><br><small>留置カテーテル等はⅠ、その他特別な管理はⅡ</small></td>
+            <td><span class="amount care">特別管理加算Ⅰ 500単位/月<br>特別管理加算Ⅱ 250単位/月</span><br><small>同左区分で介護保険版</small></td>
+          </tr>
+          <tr>
+            <td>専門的ケア</td>
+            <td><span class="amount medical">専門管理加算 2,500円/月</span><br><small>特定認定看護師等が計画的な管理を行った場合（届出要）</small></td>
+            <td><span class="amount care">専門管理加算 250単位/月★2024新設</span><br><small>同左（介護保険版、届出要）</small></td>
+          </tr>
+          <tr class="compare-group-head"><td colspan="3">▍ 看取り・ターミナル</td></tr>
+          <tr>
+            <td>ターミナルケア</td>
+            <td><span class="amount medical">訪問看護ターミナルケア療養費1 25,000円<br>訪問看護ターミナルケア療養費2 10,000円</span><br><small>在宅での死亡、死亡前14日以内2日以上訪問</small></td>
+            <td><span class="amount care">ターミナルケア加算 2,000単位（+300単位加算可）</span><br><small>死亡日前14日以内に2日以上ターミナルケア実施</small></td>
+          </tr>
+          <tr class="compare-group-head"><td colspan="3">▍ 初回・退院時</td></tr>
+          <tr>
+            <td>初回加算</td>
+            <td><span class="amount medical">初回加算 3,000円/月</span><br><small>新規依頼・再開時の初月</small></td>
+            <td><span class="amount care">初回加算 300単位/月</span><br><small>同左</small></td>
+          </tr>
+          <tr>
+            <td>退院時連携</td>
+            <td><span class="amount medical">退院支援指導加算 6,000円/回</span><br><small>退院日当日or前日に訪問した場合</small></td>
+            <td><span class="amount care">退院時共同指導加算 600単位/月（2回まで）</span><br><small>入院中に退院後の訪問看護計画を共同で作成</small></td>
+          </tr>
+          <tr class="compare-group-head"><td colspan="3">▍ 多職種連携</td></tr>
+          <tr>
+            <td>他職種連携</td>
+            <td><span class="amount medical">在宅患者連携指導加算 3,000円/月</span><br><small>医師・歯科医師・薬剤師・ケアマネ等との文書連携（届出要）</small></td>
+            <td><span class="amount care">看護・介護職員連携強化加算 250単位/月</span><br><small>たんの吸引等が必要な利用者、介護職員への指導</small></td>
+          </tr>
+          <tr>
+            <td>情報連携（ICT）</td>
+            <td><span class="amount medical">訪問看護医療情報連携加算 1,000円/月 ★2026新設</span><br><small>ICTで診療情報を共有・活用した場合（届出要）</small></td>
+            <td><span class="none">（相当する加算なし）</span></td>
+          </tr>
+          <tr>
+            <td>カンファレンス</td>
+            <td><span class="amount medical">在宅患者緊急時等カンファレンス加算 2,000円/回（月2回）</span><br><small>急変時等の多職種カンファレンス</small></td>
+            <td><span class="none">（相当する加算なし）</span></td>
+          </tr>
+          <tr class="compare-group-head"><td colspan="3">▍ 複数名・複数回訪問</td></tr>
+          <tr>
+            <td>複数名訪問</td>
+            <td><span class="amount medical">複数名訪問看護加算(Ⅰ)・(Ⅱ)<br>代表値：看護師等と看護師等 4,500円/回</span><br><small>多段階・最新告示確認</small></td>
+            <td><span class="amount care">複数名訪問加算(Ⅰ) 30分未満 254単位/30分以上 402単位<br>複数名訪問加算(Ⅱ) 30分未満 201単位/30分以上 317単位</span></td>
+          </tr>
+          <tr>
+            <td>PT/OT/ST訪問</td>
+            <td><span class="none">（訪問リハビリテーション費として別算定）</span></td>
+            <td><span class="amount care">訪問看護費（PT/OT/ST等）1単位20分 293単位<br>通常40分（2単位・586単位）または60分（3単位・879単位）で訪問</span><br><small>週上限6単位＝120分（40分/回なら週3訪問・60分/回なら週2訪問）。1日2単位超は×90/100（Ⅰ5・2超）。</small></td>
+          </tr>
+          <tr>
+            <td>1日複数回訪問</td>
+            <td><span class="amount medical">難病等複数回訪問加算<br>2回 4,500円/日　3回以上 8,000円/日</span><br><small>別表第7・8対象者または15歳未満</small></td>
+            <td><span class="none">（基本報酬に含む）</span></td>
+          </tr>
+          <tr class="compare-group-head"><td colspan="3">▍ 夜間・時間帯</td></tr>
+          <tr>
+            <td>夜間・早朝・深夜</td>
+            <td><span class="amount medical">夜間・早朝 2,100円/回<br>深夜 4,200円/回</span><br><small>夜間18〜22時・早朝6〜8時、深夜22〜翌6時</small></td>
+            <td><span class="amount care">夜間・早朝 +25%<br>深夜 +50%</span><br><small>同じ時間帯区分</small></td>
+          </tr>
+          <tr class="compare-group-head"><td colspan="3">▍ 体制強化・機能強化</td></tr>
+          <tr>
+            <td>看護体制強化</td>
+            <td><span class="amount medical">看護体制強化加算(Ⅰ) 5,500円/月<br>看護体制強化加算(Ⅱ) 2,500円/月</span><br><small>（届出要）</small></td>
+            <td><span class="amount care">看護体制強化加算Ⅰ 550単位/月<br>看護体制強化加算Ⅱ 200単位/月</span><br><small>（届出要）</small></td>
+          </tr>
+          <tr>
+            <td>24時間対応</td>
+            <td><span class="amount medical">24時間対応体制加算 6,400円/月</span><br><small>（届出要）</small></td>
+            <td><span class="amount care">（緊急時訪問看護加算の前提条件）</span></td>
+          </tr>
+          <tr class="compare-group-head"><td colspan="3">▍ 口腔・その他</td></tr>
+          <tr>
+            <td>口腔連携</td>
+            <td><span class="amount medical">口腔連携強化加算 1,500円/月</span></td>
+            <td><span class="amount care">口腔連携強化加算 50単位/月★2024新設</span></td>
+          </tr>
+          <tr>
+            <td>物価対応（新設）</td>
+            <td><span class="amount medical">訪問看護物価対応料1イ 60円（月初日）★2026新設<br>訪問看護物価対応料1ロ 20円（2日目以降）★2026新設<br>訪問看護物価対応料2 20円★2026新設</span></td>
+            <td><span class="none">（医療保険のみ）</span></td>
+          </tr>
+          <tr>
+            <td>遠隔診療補助</td>
+            <td><span class="amount medical">訪問看護遠隔診療補助料 2,650円/日（月1回）★2026新設</span><br><small>D to P with N（届出要）</small></td>
+            <td><span class="amount care">オンライン診療補助 314単位/月（介護保険版）</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ======== TAB3: 算定漏れチェック ======== -->
+<div id="tab-checklist" class="tab-content">
+  <div class="page">
+    <div class="check-counter">
+      <div>
+        <div class="count" id="checkCount">0</div>
+        <div class="count-label">加算 算定確認済み</div>
+      </div>
+      <div>
+        <div class="count" id="checkTotal" style="color:var(--text-sub)">0</div>
+        <div class="count-label">全加算項目</div>
+      </div>
+      <div style="margin-left:8px">
+        <div style="font-size:13px;font-weight:700;color:var(--care-primary)" id="reqProgress">算定要件確認 0/0</div>
+        <div class="count-label">サブチェック進捗</div>
+      </div>
+      <button class="reset-btn" onclick="resetChecks()">リセット</button>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub);margin-bottom:14px">▼ 算定要件 を開くと各加算の要件をひとつずつ確認できます。レセプト前の最終チェックにご活用ください。</p>
+
+    <div class="check-section-head">🩺 医療保険 — 月次チェック</div>
+    <div class="checklist" id="checklist-medical"></div>
+
+    <div class="check-section-head" style="margin-top:24px">🏡 介護保険 — 月次チェック</div>
+    <div class="checklist" id="checklist-care"></div>
+  </div>
+</div>
+
+<!-- ======== TAB4: 届出が必要な加算 ======== -->
+<div id="tab-delivery" class="tab-content">
+  <div class="page">
+    <p style="margin-bottom:16px;font-size:13px;color:var(--text-sub)">届出を行わないと算定できない加算の一覧です。改定年度を確認し、未届出のものがないか確認してください。</p>
+
+    <div class="delivery-section">
+      <h3 class="medical">🩺 医療保険（令和8年6月〜 適用）</h3>
+      <div class="delivery-wrap">
+        <table class="delivery-table">
+          <tr><th>加算名</th><th>算定額</th><th>届出先</th><th>備考</th></tr>
+          <tr>
+            <td>24時間対応体制加算</td><td>6,400円/月</td><td>地方厚生局</td>
+            <td><span class="d-badge">体制</span> 緊急訪問加算・医療情報連携加算の前提</td>
+          </tr>
+          <tr>
+            <td>機能強化型訪問看護管理療養費1</td><td>13,760円/月初日</td><td>地方厚生局</td>
+            <td>常勤看護職員7名以上等</td>
+          </tr>
+          <tr>
+            <td>機能強化型訪問看護管理療養費2</td><td>10,460円/月初日</td><td>地方厚生局</td>
+            <td>常勤看護職員5名以上等</td>
+          </tr>
+          <tr>
+            <td>機能強化型訪問看護管理療養費3</td><td>9,030円/月初日</td><td>地方厚生局</td>
+            <td>常勤看護職員4名以上等</td>
+          </tr>
+          <tr>
+            <td>機能強化型訪問看護管理療養費4</td><td>9,030円/月初日</td><td>地方厚生局</td>
+            <td><span class="d-badge new2026">★2026新設</span> 精神科地域連携型</td>
+          </tr>
+          <tr>
+            <td>看護体制強化加算(Ⅰ)</td><td>5,500円/月</td><td>地方厚生局</td>
+            <td>ターミナルケア・重症者受入実績等</td>
+          </tr>
+          <tr>
+            <td>看護体制強化加算(Ⅱ)</td><td>2,500円/月</td><td>地方厚生局</td>
+            <td>ターミナルケア・重症者受入実績等</td>
+          </tr>
+          <tr>
+            <td>訪問看護医療情報連携加算</td><td>1,000円/月</td><td>地方厚生局</td>
+            <td><span class="d-badge new2026">★2026新設</span> ICT連携5機関以上等</td>
+          </tr>
+          <tr>
+            <td>訪問看護遠隔診療補助料</td><td>2,650円/日（月1回）</td><td>地方厚生局</td>
+            <td><span class="d-badge new2026">★2026新設</span> D to P with N</td>
+          </tr>
+          <tr>
+            <td>在宅患者連携指導加算</td><td>3,000円/月</td><td>地方厚生局</td>
+            <td>多職種との文書連携体制</td>
+          </tr>
+          <tr>
+            <td>専門管理加算</td><td>2,500円/月</td><td>地方厚生局</td>
+            <td>特定認定看護師等の配置</td>
+          </tr>
+          <tr>
+            <td>複数名訪問看護加算</td><td>多段階</td><td>地方厚生局</td>
+            <td>算定要件・手順あり</td>
+          </tr>
+          <tr>
+            <td>訪問看護ベースアップ評価料(Ⅰ/Ⅱ)</td><td>1,050円〜/月</td><td>地方厚生局</td>
+            <td><span class="d-badge revised">★2026改定</span> 継続賃上げ1,830円（R8年6月〜）</td>
+          </tr>
+          <tr>
+            <td>包括型訪問看護療養費</td><td>多段階（最新告示確認）</td><td>地方厚生局</td>
+            <td><span class="d-badge new2026">★2026新設</span> 高齢者住まい等に併設・隣接するSTのみ</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="delivery-section">
+      <h3 class="care">🏡 介護保険（令和6年4月〜 適用）</h3>
+      <div class="delivery-wrap">
+        <table class="delivery-table">
+          <tr><th>加算名</th><th>算定額</th><th>届出先</th><th>備考</th></tr>
+          <tr>
+            <td>緊急時訪問看護加算Ⅰ</td><td>600単位/月</td><td>市区町村・都道府県</td>
+            <td>24時間対応体制・複数ST連携</td>
+          </tr>
+          <tr>
+            <td>緊急時訪問看護加算Ⅱ</td><td>574単位/月</td><td>市区町村・都道府県</td>
+            <td>24時間対応体制のみ</td>
+          </tr>
+          <tr>
+            <td>看護体制強化加算Ⅰ</td><td>550単位/月</td><td>市区町村・都道府県</td>
+            <td>ターミナルケア・重症者等の実績要件</td>
+          </tr>
+          <tr>
+            <td>看護体制強化加算Ⅱ</td><td>200単位/月</td><td>市区町村・都道府県</td>
+            <td>実績要件（Ⅰより緩和）</td>
+          </tr>
+          <tr>
+            <td>専門管理加算</td><td>250単位/月</td><td>市区町村・都道府県</td>
+            <td><span class="d-badge new2024">★2024新設</span> 特定認定看護師等の配置</td>
+          </tr>
+          <tr>
+            <td>サービス提供体制強化加算Ⅰ</td><td>6単位/回</td><td>市区町村・都道府県</td>
+            <td>介護福祉士割合等の要件</td>
+          </tr>
+          <tr>
+            <td>サービス提供体制強化加算Ⅱ</td><td>3単位/回</td><td>市区町村・都道府県</td>
+            <td>サービス提供体制の基準</td>
+          </tr>
+          <tr>
+            <td>介護職員処遇改善加算（Ⅰ〜Ⅲ）</td><td>所定単位数×割合</td><td>市区町村・都道府県</td>
+            <td><span class="d-badge revised">★2024改定</span> 3類型に統合</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 詳細パネル -->
+<div class="detail-overlay" id="detailOverlay" onclick="closeDetail(event)">
+  <div class="detail-panel" id="detailPanel">
+    <button class="detail-close" onclick="closeDetailBtn()">✕</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<footer>
+  出典：厚生労働省「令和8年度診療報酬改定について【訪問看護ステーション向け】」（2025.3.10版）/ 介護給付費単位数算定構造（R6.4改定）<br>
+  ※多段階・複数区分の加算は代表値を掲載。請求前は必ず最新の厚労省告示・通知でご確認ください。
+  <br>最終更新: 2026年6月
+</footer>
+
+<script>
+// ===== 加算データベース =====
+const additions = [
+  // ── 医療保険：基本療養費 ──
+  {
+    id:'m01', ins:'medical', name:'訪問看護基本療養費(Ⅰ) 保健師・看護師等',
+    amount:'5,550円/日', unit:'1日',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['訪問看護指示書に基づく訪問','週3日まで（別表第7・8は制限なし）','30分〜1時間30分が標準（2026年より明確化）'],
+    notes:'訪問看護基本療養費(Ⅱ)（同一建物複数）は訪問日数・人数で多段階。最新告示で必ず確認。',
+    source:'訪問看護療養費 算定方法告示 別表第1（令和8年厚生労働省告示）'
+  },
+  {
+    id:'m02', ins:'medical', name:'訪問看護基本療養費(Ⅰ) 准看護師',
+    amount:'5,050円/日', unit:'1日',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['准看護師が訪問した場合'],
+    notes:'',
+    source:'訪問看護療養費 算定方法告示（令和8年）'
+  },
+  {
+    id:'m03', ins:'medical', name:'精神科訪問看護基本療養費(Ⅰ) 看護師等',
+    amount:'5,550円/日', unit:'1日',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['精神科訪問看護指示書に基づく訪問','週3日まで（一部例外あり）'],
+    notes:'',
+    source:'訪問看護療養費 算定方法告示（令和8年）'
+  },
+  // ── 医療保険：管理療養費 ──
+  {
+    id:'m10', ins:'medical', name:'訪問看護管理療養費 機能強化型1（月初日）',
+    amount:'13,760円/月', unit:'月1回',
+    tags:['medical','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['常勤看護職員7名以上（1名は常勤換算可）、看護職員6割以上','24時間対応体制加算届出済み','別表第7該当者10名以上/月','ターミナルケア等の実績'],
+    notes:'月の2日目以降は訪問日数・同一建物利用者数で評価が細分化（2026年改定より）。最新告示確認。',
+    source:'訪問看護療養費 算定方法告示（令和8年）'
+  },
+  {
+    id:'m11', ins:'medical', name:'訪問看護管理療養費 機能強化型2（月初日）',
+    amount:'10,460円/月', unit:'月1回',
+    tags:['medical','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['常勤看護職員5名以上（1名は常勤換算可）、看護職員6割以上','24時間対応体制加算届出済み','別表第7該当者7名以上/月'],
+    notes:'',
+    source:'訪問看護療養費 算定方法告示（令和8年）'
+  },
+  {
+    id:'m12', ins:'medical', name:'訪問看護管理療養費 機能強化型3（月初日）',
+    amount:'9,030円/月', unit:'月1回',
+    tags:['medical','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['常勤看護職員4名以上、看護職員6割以上','24時間対応体制加算届出済み','重症患者の受入実績（別表7・8または精神科重症患者等10名以上/月）'],
+    notes:'',
+    source:'訪問看護療養費 算定方法告示（令和8年）'
+  },
+  {
+    id:'m13', ins:'medical', name:'訪問看護管理療養費 機能強化型4（月初日）',
+    amount:'9,030円/月', unit:'月1回',
+    tags:['medical','delivery','new2026'],
+    requiresDelivery: true,
+    isNew2026: true, isNew2024: false,
+    conditions:['常勤看護職員4名以上、看護職員6割以上','24時間対応体制加算届出済み','精神障害重症患者の受入・地域関係機関との連携体制','退院時共同指導の実績','地域の訪問看護STや住民への情報提供・研修'],
+    notes:'★2026新設。精神科訪問看護の地域連携特化型。機能強化型3と金額は同じ。',
+    source:'令和8年度診療報酬改定【訪問看護ステーション向け】p.34-35'
+  },
+  // ── 医療保険：加算 ──
+  {
+    id:'m20', ins:'medical', name:'24時間対応体制加算',
+    amount:'6,400円/月', unit:'月1回',
+    tags:['medical','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['24時間・365日対応できる体制の届出','連絡先・担当者の明示','対応者に看護師等が含まれること'],
+    notes:'緊急訪問看護加算・訪問看護医療情報連携加算の前提条件。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m21', ins:'medical', name:'緊急訪問看護加算',
+    amount:'2,650円/月1回', unit:'月1回',
+    tags:['medical','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['24時間対応体制加算を届出・算定していること','計画外の緊急訪問を実施した場合','利用者またはその家族等から緊急に訪問を求められた場合'],
+    notes:'月1回が限度。夜間・早朝・深夜加算との併算定不可（2回目以降の緊急訪問は夜間等加算も算定可）。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m22', ins:'medical', name:'夜間・早朝訪問看護加算',
+    amount:'2,100円/回', unit:'1回',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['夜間（18時〜22時）または早朝（6時〜8時）に訪問した場合'],
+    notes:'緊急訪問看護加算（1回目）と同時算定不可。緊急訪問の2回目以降は算定可。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m23', ins:'medical', name:'深夜訪問看護加算',
+    amount:'4,200円/回', unit:'1回',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['深夜（22時〜翌6時）に訪問した場合'],
+    notes:'夜間・早朝訪問看護加算との選択（同日同一利用者に重複算定不可）。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m24', ins:'medical', name:'長時間訪問看護加算',
+    amount:'5,200円/日', unit:'1日',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['別表第7・別表第8該当者または15歳未満の超重症児・準超重症児に対し','1回の訪問看護が90分を超えた場合'],
+    notes:'週1回を限度。別表第8に2026年より「在宅難治性皮膚疾患処置指導管理」が追加。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m25', ins:'medical', name:'複数名訪問看護加算(Ⅰ)・(Ⅱ)',
+    amount:'代表値：Ⅰ 4,500円/回、Ⅱ 3,000円/回（初回）', unit:'1回',
+    tags:['medical','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['(Ⅰ)：看護師等2人が同時に訪問する場合',
+      '(Ⅱ)：看護補助者・精神保健福祉士等と同時に訪問（月2回まで）',
+      '定期訪問計画に複数名訪問の必要性が記載されていること'],
+    notes:'多段階（誰と同時訪問するか・准看護師かどうか・回数等）で算定額が異なる。請求前に最新告示で必ず確認。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m26', ins:'medical', name:'難病等複数回訪問加算',
+    amount:'2回 4,500円/日　3回以上 8,000円/日', unit:'1日',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['別表第7・別表第8該当者または15歳未満の超重症児・準超重症児',
+      '1日に複数回（2回以上）の訪問看護を実施した場合'],
+    notes:'1日の訪問回数に応じて段階的に異なる。最新告示で確認。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m27', ins:'medical', name:'乳幼児加算',
+    amount:'1,300円/日（別表第7等）/ 950円/日（その他6歳未満）', unit:'1日',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: true, isNew2024: false,
+    conditions:['6歳未満（乳幼児）に訪問看護を行った場合'],
+    notes:'★2026改定：「別に厚生労働大臣が定める者（超重症児等）以外」の評価が見直されました。最新告示でご確認ください。',
+    source:'令和8年度診療報酬改定【訪問看護ステーション向け】'
+  },
+  {
+    id:'m28', ins:'medical', name:'特別管理加算(Ⅰ)',
+    amount:'5,000円/月', unit:'月1回',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['在宅麻薬等注射指導管理や在宅気管切開患者指導管理を受けている者',
+      '気管カニューレまたは留置カテーテルを使用している者'],
+    notes:'特別管理加算は月1回。特別管理加算(Ⅰ)と(Ⅱ)の重複算定は不可。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m29', ins:'medical', name:'特別管理加算(Ⅱ)',
+    amount:'2,500円/月', unit:'月1回',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['在宅酸素療法・在宅血液透析・在宅中心静脈栄養法・人工肛門・真皮を超える褥瘡等の管理を受けている者'],
+    notes:'特別管理加算(Ⅰ)に該当しない特別な管理が必要な利用者に算定。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m30', ins:'medical', name:'専門管理加算',
+    amount:'2,500円/月', unit:'月1回',
+    tags:['medical','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['特定認定看護師・特定行為研修修了の認定看護師が',
+      '利用者の計画的な管理を行った場合（月1回）'],
+    notes:'複数の訪問看護ステーションが同一利用者に訪問している場合、主な訪問STのみ算定可。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m31', ins:'medical', name:'口腔連携強化加算',
+    amount:'1,500円/月', unit:'月1回',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['歯科医療機関への文書による情報提供を行った場合','歯科医療機関との連携'],
+    notes:'四ツ谷では算定漏れが起きやすい加算の一つ。歯科医療機関への紹介・情報提供の都度確認。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m32', ins:'medical', name:'訪問看護ターミナルケア療養費1',
+    amount:'25,000円', unit:'死亡時1回',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['在宅（住居・グループホーム等）で死亡した利用者',
+      '死亡日および死亡前14日以内に2回以上訪問看護を実施'],
+    notes:'',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m33', ins:'medical', name:'訪問看護ターミナルケア療養費2',
+    amount:'10,000円', unit:'死亡時1回',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['特別養護老人ホーム等の入所者に対してターミナルケアを実施した場合'],
+    notes:'ターミナルケア療養費1と同一期間で算定不可。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m34', ins:'medical', name:'初回加算（医療保険）',
+    amount:'3,000円/月', unit:'月1回',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['新規利用者（依頼月）または前回終了後2ヶ月以上経過して再開した場合'],
+    notes:'四ツ谷で取りこぼしやすい加算。新規受け入れ・再開時に必ず確認。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m35', ins:'medical', name:'退院支援指導加算',
+    amount:'6,000円/回', unit:'1回',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['退院日当日または前日に指定訪問看護を行った場合','退院前に医師・看護師等と共同して退院後の在宅療養上の指導等を実施'],
+    notes:'退院日に実施することが多い。退院前訪問と混同しないよう注意。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m36', ins:'medical', name:'在宅患者連携指導加算',
+    amount:'3,000円/月', unit:'月1回',
+    tags:['medical','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['医師・薬剤師・ケアマネ等と文書で情報共有をした場合','在宅療養上の指導について共同指導を行った場合'],
+    notes:'四ツ谷で取りこぼしやすい加算。多職種と文書連携した月に必ず確認。届出も必要。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m37', ins:'medical', name:'在宅患者緊急時等カンファレンス加算',
+    amount:'2,000円/回（月2回限度）', unit:'1回',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['利用者の急変等に伴い、医師・薬剤師・ケアマネ等を含む多職種がカンファレンス（ビデオ通話含む）を実施','訪問看護を実施した日と同日'],
+    notes:'',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m38', ins:'medical', name:'看護体制強化加算(Ⅰ)',
+    amount:'5,500円/月', unit:'月1回',
+    tags:['medical','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['前年度のターミナルケア療養費算定件数 20件以上（または超重症児6名以上等）','重症者受け入れ実績あり（別表第7月10名以上等）'],
+    notes:'看護体制強化加算(Ⅰ)と(Ⅱ)は選択算定。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m39', ins:'medical', name:'看護体制強化加算(Ⅱ)',
+    amount:'2,500円/月', unit:'月1回',
+    tags:['medical','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['前年度のターミナルケア療養費算定件数 10件以上等（Ⅰより緩和）'],
+    notes:'',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m40', ins:'medical', name:'訪問看護情報提供療養費1',
+    amount:'1,500円/月', unit:'月1回',
+    tags:['medical'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['利用者の病状等について情報提供が必要な場合', '市区町村・学校・保育所等へ文書で情報提供'],
+    notes:'1〜3はそれぞれ提供先・対象が異なる。重複算定は不可（1か月に1種類のみ）。',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m41', ins:'medical', name:'訪問看護医療情報連携加算',
+    amount:'1,000円/月', unit:'月1回',
+    tags:['medical','delivery','new2026'],
+    requiresDelivery: true,
+    isNew2026: true, isNew2024: false,
+    conditions:['ICTを用いて他の保険医療機関等が記録した診療情報を取得・活用',
+      '過去90日以内の医療・ケア情報を1つ以上取得',
+      '連携機関（特別関係以外）が5機関以上',
+      '24時間対応体制加算の届出あり',
+      '利用者の同意あり'],
+    notes:'★2026年新設。PHR・医療連携ICTシステム（カナミック等）を活用している場合に算定可能。ウェブサイト掲載も要件（経過措置：2026年9月末まで猶予）。',
+    source:'令和8年度診療報酬改定【訪問看護ステーション向け】p.33'
+  },
+  {
+    id:'m42', ins:'medical', name:'訪問看護遠隔診療補助料',
+    amount:'2,650円/日（月1回）', unit:'1日',
+    tags:['medical','delivery','new2026'],
+    requiresDelivery: true,
+    isNew2026: true, isNew2024: false,
+    conditions:['D to P with N（医師が訪問看護師を介してオンライン診療を実施）',
+      '訪問看護指示書の有効期間内',
+      '医師の指示のもと看護師が患者のそばで補助業務を実施'],
+    notes:'★2026年新設。月1回のみ算定可。通常の訪問看護基本療養費との同時算定確認が必要。届出要。',
+    source:'令和8年度診療報酬改定（265点=2,650円）'
+  },
+  {
+    id:'m43', ins:'medical', name:'訪問看護物価対応料1イ（月初日）',
+    amount:'60円/日（R8年）/ 120円/日（R9年〜）', unit:'1日',
+    tags:['medical','new2026'],
+    requiresDelivery: false,
+    isNew2026: true, isNew2024: false,
+    conditions:['訪問看護管理療養費（02）を算定している利用者への月の初日の訪問時'],
+    notes:'★2026年新設。令和8年度物価上昇への対応として創設。令和9年6月以降は2倍の額。',
+    source:'令和8年度診療報酬改定【訪問看護ステーション向け】p.17'
+  },
+  {
+    id:'m44', ins:'medical', name:'訪問看護物価対応料1ロ（月2日目以降）',
+    amount:'20円/日（R8年）/ 40円/日（R9年〜）', unit:'1日',
+    tags:['medical','new2026'],
+    requiresDelivery: false,
+    isNew2026: true, isNew2024: false,
+    conditions:['訪問看護管理療養費（02）を算定している利用者への月の2日目以降の訪問時'],
+    notes:'★2026年新設。令和9年6月以降は2倍の額。',
+    source:'令和8年度診療報酬改定【訪問看護ステーション向け】p.17'
+  },
+  {
+    id:'m45', ins:'medical', name:'訪問看護物価対応料2',
+    amount:'20円/日（R8年）/ 40円/日（R9年〜）', unit:'1日',
+    tags:['medical','new2026'],
+    requiresDelivery: false,
+    isNew2026: true, isNew2024: false,
+    conditions:['包括型訪問看護療養費（04）を算定している利用者への訪問時'],
+    notes:'★2026年新設。包括型対象の利用者のみ算定。令和9年6月以降は2倍の額。',
+    source:'令和8年度診療報酬改定【訪問看護ステーション向け】p.17'
+  },
+  {
+    id:'m46', ins:'medical', name:'包括型訪問看護療養費',
+    amount:'多段階（代表値：詳細は最新告示確認）', unit:'1日',
+    tags:['medical','delivery','new2026'],
+    requiresDelivery: true,
+    isNew2026: true, isNew2024: false,
+    conditions:['高齢者向け住まい（サ高住・老健等）に併設・隣接する訪問看護ステーション',
+      '当該住まいに居住する利用者（別表第7・別表第8または特別訪問看護指示書対象者）',
+      '24時間体制での計画的・随時の頻回訪問看護'],
+    notes:'★2026年新設。1日当たりの包括評価で算定。訪問時間・同一建物利用者数で多段階。最新告示で詳細を確認してください。',
+    source:'令和8年度診療報酬改定【訪問看護ステーション向け】p.22〜'
+  },
+  {
+    id:'m47', ins:'medical', name:'特別地域訪問看護加算 イ',
+    amount:'基本療養費の50%加算', unit:'1回',
+    tags:['medical','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['特別地域（離島・過疎地域等）に所在するSTが当該地域の利用者に訪問',
+      'またはSTから利用者宅まで移動時間が1時間以上'],
+    notes:'',
+    source:'訪問看護療養費 算定方法告示'
+  },
+  {
+    id:'m48', ins:'medical', name:'特別地域訪問看護加算 ロ（新設）',
+    amount:'基本療養費の50%加算', unit:'1回',
+    tags:['medical','delivery','new2026'],
+    requiresDelivery: true,
+    isNew2026: true, isNew2024: false,
+    conditions:['特別地域に所在するSTが当該地域の利用者に訪問',
+      'STから利用者宅まで移動時間が30分以上',
+      '往復+訪問看護実施時間の合計が2時間30分以上'],
+    notes:'★2026新設。過疎地域内でSTと利用者がともに特別地域にある場合、移動時間1時間未満でも算定可となる新区分。',
+    source:'令和8年度診療報酬改定【訪問看護ステーション向け】p.30'
+  },
+  {
+    id:'m49', ins:'medical', name:'訪問看護ベースアップ評価料(Ⅰ)',
+    amount:'1,050円/月（新規）/ 1,830円/月（継続賃上げST）', unit:'月1回',
+    tags:['medical','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['職員の基本給等の賃金改善を図る体制にある場合','毎年6月に届出の更新が必要'],
+    notes:'★2026年に大幅改定。継続的賃上げを実施しているSTは1,830円。令和9年6月以降はさらに増額予定。',
+    source:'令和8年度診療報酬改定【訪問看護ステーション向け】p.10-11'
+  },
+  // ── 介護保険：基本報酬 ──
+  {
+    id:'c01', ins:'care', name:'訪問看護費（ST）20分未満',
+    amount:'313単位/回', unit:'1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['週1回以上20分以上の保健師または看護師による訪問を行った場合に算定可'],
+    notes:'20分未満の訪問は週1回以上の看護師訪問がある場合のみ算定可。',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c02', ins:'care', name:'訪問看護費（ST）30分未満',
+    amount:'470単位/回', unit:'1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['20分以上30分未満の訪問看護'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c03', ins:'care', name:'訪問看護費（ST）30分以上1時間未満',
+    amount:'821単位/回', unit:'1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['30分以上1時間未満の訪問看護'],
+    notes:'最も一般的な訪問時間区分。',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c04', ins:'care', name:'訪問看護費（ST）1時間以上1時間30分未満',
+    amount:'1,125単位/回', unit:'1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['1時間以上1時間30分未満の訪問看護'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c05', ins:'care', name:'訪問看護費（ST）理学療法士等 20分',
+    amount:'293単位/20分（通常40分×3回または60分×2回/週）', unit:'20分単位',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['理学療法士・作業療法士・言語聴覚士が訪問した場合','1単位＝20分＝293単位','通常の訪問は40分（2単位・586単位）または60分（3単位・879単位）','週の上限は6単位（20分×6＝120分/週）','→ 40分/回の場合：週3回まで、60分/回の場合：週2回まで'],
+    notes:'「週6回」は6訪問ではなく6単位（20分×6）のこと。1日2回を超える単位（3単位目以降）は×90/100に減算（Ⅰ5・2超）。',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  // ── 介護保険：加算 ──
+  {
+    id:'c10', ins:'care', name:'緊急時訪問看護加算Ⅰ（ST）',
+    amount:'600単位/月', unit:'月1回',
+    tags:['care','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['24時間対応体制の届出あり','複数の訪問看護STが連携して24時間対応を行う場合も含む'],
+    notes:'ステーションの場合の算定額（病院・診療所は315単位）。Ⅱ（574単位）は通常の24時間対応体制のみ。',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c11', ins:'care', name:'緊急時訪問看護加算Ⅱ（ST）',
+    amount:'574単位/月', unit:'月1回',
+    tags:['care','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['24時間対応体制の届出あり（複数ST連携なし）'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c12', ins:'care', name:'特別管理加算Ⅰ（介護保険）',
+    amount:'500単位/月', unit:'月1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['特別管理が必要な状態（在宅麻薬等注射指導管理・気管カニューレ・留置カテーテル等）'],
+    notes:'月1回限度。Ⅰ・Ⅱ重複算定不可。',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c13', ins:'care', name:'特別管理加算Ⅱ（介護保険）',
+    amount:'250単位/月', unit:'月1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['在宅酸素療法・在宅中心静脈栄養法・真皮を超える褥瘡等の管理を受けている者'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c14', ins:'care', name:'ターミナルケア加算（介護保険）',
+    amount:'2,000単位（+300単位加算可）', unit:'死亡時1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['死亡日または死亡日前14日以内に2日以上ターミナルケアを実施','在宅（居宅等）での死亡'],
+    notes:'訪問看護ステーションの場合、2,000単位が基本。死亡前の継続的支援がある場合に+300単位の加算要件（詳細は最新告示確認）。',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c15', ins:'care', name:'初回加算（介護保険）',
+    amount:'300単位/月', unit:'月1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['新規の利用者に対する最初の月','前月まで訪問看護を行っていなかった利用者への再開月'],
+    notes:'四ツ谷で取りこぼしやすい加算。新規・再開の都度確認。',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c16', ins:'care', name:'退院時共同指導加算（介護保険）',
+    amount:'600単位/月（月2回まで）', unit:'1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['入院または入所中に退院後の在宅療養上の指導を主治医等と共同して実施','記録・文書が必要'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c17', ins:'care', name:'看護・介護職員連携強化加算',
+    amount:'250単位/月', unit:'月1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['たんの吸引等が必要な利用者に対し、訪問看護師がヘルパー等に対して指導・連携を行った場合'],
+    notes:'四ツ谷で取りこぼしやすい加算。ヘルパーとの連携がある月に必ず確認。',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c18', ins:'care', name:'看護体制強化加算Ⅰ（介護保険）',
+    amount:'550単位/月', unit:'月1回',
+    tags:['care','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['ターミナルケア加算算定件数 年5件以上（月0.4件以上）','緊急時訪問看護加算の届出あり','特別管理加算 算定月が12月のうち1月以上','看護師割合75%以上','利用者総数のうち、ターミナルケア・重症者等の一定数以上'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c19', ins:'care', name:'看護体制強化加算Ⅱ（介護保険）',
+    amount:'200単位/月', unit:'月1回',
+    tags:['care','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['看護体制強化加算Ⅰより要件が緩和されたバージョン','ターミナルケア加算算定件数 年4件以上等'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c20', ins:'care', name:'専門管理加算（介護保険）',
+    amount:'250単位/月', unit:'月1回',
+    tags:['care','delivery','new2024'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: true,
+    conditions:['特定認定看護師または特定行為研修修了の看護師が計画的な管理を実施','月1回'],
+    notes:'★2024年新設。届出要。届出が済んでいない場合は算定不可。要確認。',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c21', ins:'care', name:'口腔連携強化加算（介護保険）',
+    amount:'50単位/月（月1回）', unit:'月1回',
+    tags:['care','new2024'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: true,
+    conditions:['訪問看護の実施時に口腔の状態を確認し、歯科医療機関・ケアマネに情報提供','利用者・家族の同意あり'],
+    notes:'★2024年新設。歯科連携の取り組みがある場合に算定漏れが起こりやすい。',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c22', ins:'care', name:'複数名訪問加算(Ⅰ) 30分未満',
+    amount:'254単位/回', unit:'1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['看護師等1名が同時に訪問（30分未満の訪問の場合）','安全上・看護上複数人の訪問が必要と主治医が認めた場合'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c23', ins:'care', name:'複数名訪問加算(Ⅰ) 30分以上',
+    amount:'402単位/回', unit:'1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['看護師等1名が同時に訪問（30分以上の訪問の場合）'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c24', ins:'care', name:'複数名訪問加算(Ⅱ) 30分未満',
+    amount:'201単位/回', unit:'1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['看護補助者・精神保健福祉士等が同時に訪問（30分未満）'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c25', ins:'care', name:'複数名訪問加算(Ⅱ) 30分以上',
+    amount:'317単位/回', unit:'1回',
+    tags:['care'],
+    requiresDelivery: false,
+    isNew2026: false, isNew2024: false,
+    conditions:['看護補助者・精神保健福祉士等が同時に訪問（30分以上）'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c26', ins:'care', name:'サービス提供体制強化加算Ⅰ',
+    amount:'6単位/回', unit:'1回',
+    tags:['care','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['看護師割合が60%以上または看護師が月ごとに訪問看護を提供した利用者割合40%以上'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+  {
+    id:'c27', ins:'care', name:'サービス提供体制強化加算Ⅱ',
+    amount:'3単位/回', unit:'1回',
+    tags:['care','delivery'],
+    requiresDelivery: true,
+    isNew2026: false, isNew2024: false,
+    conditions:['Ⅰより緩和された要件'],
+    notes:'',
+    source:'指定居宅サービス介護給付費単位数算定構造（令和6年4月改定）'
+  },
+];
+
+// ===== チェックリストデータ（算定要件サブチェック付き）=====
+const checkItems = {
+  medical: [
+    { id:'chk_m01', label:'初回加算（医療）', amount:'3,000円/月', addId:'m34',
+      reqs:['新規利用者（初めて依頼を受けた月）である','または前月まで訪問看護を実施しておらず、2ヶ月以上のブランクがある','訪問看護指示書の有効期間内である'] },
+    { id:'chk_m02', label:'退院支援指導加算', amount:'6,000円/回', addId:'m35',
+      reqs:['退院日当日または前日に指定訪問看護を行った','退院前に医師・看護師等と共同して退院後の在宅療養上の指導等を実施した','指導内容を記録（訪問看護記録書等）に残した'] },
+    { id:'chk_m03', label:'特別管理加算(Ⅰ)/(Ⅱ)', amount:'5,000円・2,500円/月', addId:'m28',
+      reqs:['【Ⅰ】在宅麻薬持続注射/中心静脈栄養/気管カニューレまたは留置カテーテル使用中のいずれかに該当する','【Ⅱ】在宅酸素療法/人工肛門/真皮を超える褥瘡等の管理（Ⅰに該当しない場合）','特別管理加算の算定は月1回であることを確認','ⅠとⅡの重複算定がないことを確認'] },
+    { id:'chk_m04', label:'専門管理加算', amount:'2,500円/月', addId:'m30',
+      reqs:['特定認定看護師または特定行為研修修了看護師が在籍している（届出済み）','当該看護師が利用者の計画的な管理（専門的ケアの提供または指示等）を行った','複数の訪問看護STが入っている場合は自ステーションが「主な訪問ST」である','月1回の算定であることを確認'] },
+    { id:'chk_m05', label:'口腔連携強化加算', amount:'1,500円/月', addId:'m31',
+      reqs:['訪問看護師が利用者の口腔状態（口腔内の問題・嚥下状態等）を確認した','歯科医療機関へ文書（情報提供書・FAX等）で口腔状態の情報提供を行った','月1回の算定であることを確認'] },
+    { id:'chk_m06', label:'在宅患者連携指導加算', amount:'3,000円/月', addId:'m36',
+      reqs:['在宅患者連携指導加算の届出が済んでいる（地方厚生局）','医師・歯科医師・薬剤師・ケアマネ等のいずれかと文書（診療情報提供書・FAX等）で療養情報を共有した','共有した情報をもとに在宅療養上の指導を行った','月1回の算定であることを確認'] },
+    { id:'chk_m07', label:'在宅患者緊急時等カンファレンス加算', amount:'2,000円/回（月2回）', addId:'m37',
+      reqs:['利用者の急変や病状の変化等に伴うカンファレンスである','医師を含む多職種（歯科医師・薬剤師・ケアマネ等）が参加した','カンファレンスを行った日に訪問看護を実施した','ビデオ通話等の場合も対応可（ICTによる参加）','月2回以内の算定であることを確認','カンファレンス内容を記録に残した'] },
+    { id:'chk_m08', label:'訪問看護情報提供療養費1〜3', amount:'1,500円/月', addId:'m40',
+      reqs:['【療養費1】市区町村（介護認定審査会等）への情報提供の場合：市区町村から求められた情報を文書で提供した','【療養費2】学校・保育所等への情報提供の場合：主治医の指示に基づき文書で提供した','【療養費3】他の保険医療機関・訪問看護STへの情報提供の場合：入退院等に伴う文書提供を行った','1〜3の重複算定（同一月に複数種類）がないことを確認','月1回の算定であることを確認'] },
+    { id:'chk_m09', label:'難病等複数回訪問加算', amount:'4,500円〜8,000円/日', addId:'m26',
+      reqs:['別表第7または別表第8に該当する利用者（または15歳未満の超重症児・準超重症児）である','当日に2回以上の訪問看護を実施した','訪問看護指示書（または特別訪問看護指示書）の有効期間内である','訪問回数ごとに算定額が異なることを確認（2回:4,500円・3回以上:8,000円）'] },
+    { id:'chk_m10', label:'ターミナルケア療養費', amount:'25,000円・10,000円', addId:'m32',
+      reqs:['【療養費1】在宅（居宅・グループホーム等）での死亡である','死亡日および死亡日前14日以内に2回以上の訪問看護を実施した','ターミナルケアの支援体制について利用者・家族に説明し同意を得た','ターミナルケアの内容を記録書等に記載した','【療養費2】特養等施設入所者の場合はターミナルケア療養費2で算定（1と重複算定不可）'] },
+    { id:'chk_m11', label:'訪問看護医療情報連携加算 ★2026新設', amount:'1,000円/月', addId:'m41',
+      reqs:['24時間対応体制加算の届出が済んでいる','訪問看護医療情報連携加算の届出が済んでいる（地方厚生局）','ICT（電子システム等）を用いて過去90日以内の診療情報（1件以上）を取得した','情報提供元は特別な関係にない別の保険医療機関等である','連携している機関が5機関以上ある','ウェブサイトへの情報掲載（経過措置：2026年9月末まで猶予）','利用者の同意を得ている','月1回の算定であることを確認'] },
+    { id:'chk_m12', label:'訪問看護遠隔診療補助料 ★2026新設', amount:'2,650円/日（月1回）', addId:'m42',
+      reqs:['訪問看護遠隔診療補助料の届出が済んでいる（地方厚生局）','D to P with N（医師がオンラインで診療・看護師が患者のそばで補助）の形式で実施した','医師の指示のもと、看護師が患者宅で診療補助業務を行った','訪問看護指示書の有効期間内である','月1回の算定であることを確認'] },
+    { id:'chk_m13', label:'訪問看護物価対応料1イ・ロ ★2026新設', amount:'60円（月初日）/ 20円（2日目以降）', addId:'m43',
+      reqs:['訪問看護管理療養費（02：機能強化型以外）を算定している利用者への訪問である','物価対応料1イ（60円）：月の初日の訪問分として算定','物価対応料1ロ（20円）：月の2日目以降の各訪問分として算定','令和9年6月以降はイ120円・ロ40円に増額される'] },
+  ],
+  care: [
+    { id:'chk_c01', label:'初回加算（介護）', amount:'300単位/月', addId:'c15',
+      reqs:['新規利用者（初めてサービスを開始する月）である','または、前月まで当該STによる訪問看護を行っていなかった（2ヶ月以上のブランクがある）','ケアプランに訪問看護が位置づけられている'] },
+    { id:'chk_c02', label:'退院時共同指導加算', amount:'600単位/回（月2回まで）', addId:'c16',
+      reqs:['利用者が入院または入所中である','退院後の在宅療養上の指導について、主治医・看護師等と共同して計画を作成した','退院前または退院当日に指導を実施した','指導内容を文書化し利用者に交付した','月2回以内の算定であることを確認'] },
+    { id:'chk_c03', label:'特別管理加算Ⅰ/Ⅱ', amount:'500単位・250単位/月', addId:'c12',
+      reqs:['【Ⅰ】在宅麻薬持続注射/中心静脈栄養/気管カニューレまたは留置カテーテル使用中のいずれかに該当する','【Ⅱ】在宅酸素療法/在宅血液透析/人工肛門/真皮を超える褥瘡等の管理（Ⅰに該当しない場合）','特別管理加算は月1回の算定であることを確認','ⅠとⅡの重複算定がないことを確認'] },
+    { id:'chk_c04', label:'専門管理加算 ★2024新設', amount:'250単位/月', addId:'c20',
+      reqs:['専門管理加算の届出が済んでいる（市区町村・都道府県）','特定認定看護師または特定行為研修修了看護師が在籍している','当該看護師が利用者の計画的な管理（専門的ケアの提供または指示等）を行った','月1回の算定であることを確認'] },
+    { id:'chk_c05', label:'口腔連携強化加算 ★2024新設', amount:'50単位/月', addId:'c21',
+      reqs:['訪問看護の実施時に利用者の口腔状態（口腔衛生・嚥下機能等）を確認した','歯科医療機関または介護支援専門員（ケアマネ）へ情報提供した','利用者または家族の同意を得ている','月1回の算定であることを確認'] },
+    { id:'chk_c06', label:'看護・介護職員連携強化加算', amount:'250単位/月', addId:'c17',
+      reqs:['たんの吸引等（喀痰吸引・経管栄養等）が必要な利用者に対してサービスを提供している','訪問看護師が介護職員（ヘルパー等）に対して実地で技術的な指導・助言を行った','介護職員のたんの吸引等に関する研修修了が確認されている','連携内容を記録書等に記載した','月1回の算定であることを確認'] },
+    { id:'chk_c07', label:'複数名訪問加算(Ⅰ)/(Ⅱ)', amount:'最大402単位/回', addId:'c22',
+      reqs:['安全上・看護上の必要性から複数名での訪問が必要と主治医が認めている','訪問看護計画書に複数名訪問の必要性が記載されている','【加算Ⅰ】2人目が看護師・准看護師等の場合','【加算Ⅱ】2人目が看護補助者・精神保健福祉士等の場合','訪問時間区分（30分未満・30分以上）を確認して正しい単位数で算定'] },
+    { id:'chk_c08', label:'緊急時訪問看護加算Ⅰ/Ⅱ', amount:'600・574単位/月', addId:'c10',
+      reqs:['緊急時訪問看護加算の届出が済んでいる（市区町村・都道府県）','24時間・365日連絡が取れる体制が整っている','計画に位置づけられていない緊急の訪問看護を実施した','利用者またはその家族等からの緊急の要請に基づく訪問である','【加算Ⅰ】複数のSTが連携して24時間対応を行う体制がある場合','【加算Ⅱ】自ステーション単独での24時間対応体制の場合','月1回の算定であることを確認'] },
+    { id:'chk_c09', label:'ターミナルケア加算', amount:'2,000単位（+300単位）', addId:'c14',
+      reqs:['在宅（居宅・グループホーム等）での死亡である','死亡日前14日以内に2日以上ターミナルケアを実施した','ターミナルケアの支援体制について利用者・家族に説明し同意を得た','ターミナルケアの内容を訪問看護記録書等に記載した','連携した医療機関・ケアマネへ情報提供した'] },
+  ]
+};
+
+// ===== フィルタ状態 =====
+let activeFilter = 'all';
+
+function toggleFilter(btn, f) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = f;
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const grid = document.getElementById('cardsGrid');
+  const noRes = document.getElementById('noResults');
+  let count = 0;
+  grid.querySelectorAll('.card').forEach(card => {
+    const name = card.dataset.name.toLowerCase();
+    const tags = card.dataset.tags.split(',');
+    const matchSearch = !q || name.includes(q) || card.dataset.notes.toLowerCase().includes(q);
+    const matchFilter = activeFilter === 'all' || tags.includes(activeFilter);
+    if (matchSearch && matchFilter) { card.style.display = ''; count++; }
+    else card.style.display = 'none';
+  });
+  noRes.style.display = count === 0 ? '' : 'none';
+}
+
+function buildCards() {
+  const grid = document.getElementById('cardsGrid');
+  additions.forEach(a => {
+    const div = document.createElement('div');
+    div.className = `card ${a.ins}`;
+    div.dataset.name = a.name;
+    div.dataset.id = a.id;
+    div.dataset.notes = a.notes || '';
+    const tagArr = [...a.tags];
+    div.dataset.tags = tagArr.join(',');
+    const badges = [];
+    if (a.ins === 'medical') badges.push('<span class="badge medical">🩺 医療保険</span>');
+    if (a.ins === 'care') badges.push('<span class="badge care">🏡 介護保険</span>');
+    if (a.isNew2026) badges.push('<span class="badge new2026">★ 2026新設</span>');
+    if (a.isNew2024) badges.push('<span class="badge new2024">★ 2024新設</span>');
+    if (a.requiresDelivery) badges.push('<span class="badge delivery">📝 届出要</span>');
+    div.innerHTML = `
+      <div class="card-name">${a.name}</div>
+      <div class="badges">${badges.join('')}</div>
+      <div class="card-amount ${a.ins}">${a.amount}</div>
+      <div class="card-sub">${a.unit}</div>
+    `;
+    div.addEventListener('click', () => openDetail(a.id));
+    grid.appendChild(div);
+  });
+}
+
+function openDetail(id) {
+  const a = additions.find(x => x.id === id);
+  if (!a) return;
+  const badges = [];
+  if (a.ins === 'medical') badges.push('<span class="badge medical">🩺 医療保険</span>');
+  if (a.ins === 'care') badges.push('<span class="badge care">🏡 介護保険</span>');
+  if (a.isNew2026) badges.push('<span class="badge new2026">★ 2026年新設</span>');
+  if (a.isNew2024) badges.push('<span class="badge new2024">★ 2024年新設</span>');
+  if (a.requiresDelivery) badges.push('<span class="badge delivery">📝 届出要</span>');
+  const condList = a.conditions.map(c => `<li>${c}</li>`).join('');
+  const noteHtml = a.notes ? `<div class="detail-note">⚠️ ${a.notes}</div>` : '';
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-title">${a.name}</div>
+    <div class="badges" style="margin-top:8px">${badges.join('')}</div>
+    <div class="detail-amount ${a.ins}">${a.amount}</div>
+    <div style="font-size:12px;color:var(--text-sub)">算定単位：${a.unit}</div>
+    <div class="detail-sec">
+      <h3>算定要件</h3>
+      <ul>${condList}</ul>
+    </div>
+    ${noteHtml}
+    <div class="detail-source">📋 出典：${a.source}</div>
+  `;
+  document.getElementById('detailOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetailBtn() {
+  document.getElementById('detailOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeDetail(e) {
+  if (e.target === document.getElementById('detailOverlay')) closeDetailBtn();
+}
+
+// ===== タブ切替 =====
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== チェックリスト =====
+function getSaved() { return JSON.parse(localStorage.getItem('hkChecks') || '{}'); }
+function setSaved(s) { localStorage.setItem('hkChecks', JSON.stringify(s)); }
+
+function reqKey(itemId, idx) { return `${itemId}_r${idx}`; }
+
+function getReqProgress(item) {
+  const saved = getSaved();
+  const done = item.reqs.filter((_,i) => saved[reqKey(item.id,i)]).length;
+  return { done, total: item.reqs.length };
+}
+
+function buildChecklist() {
+  const saved = getSaved();
+  ['medical','care'].forEach(ins => {
+    const container = document.getElementById('checklist-' + ins);
+    checkItems[ins].forEach(item => {
+      const prog = getReqProgress(item);
+      const isChecked = !!saved[item.id];
+
+      const div = document.createElement('div');
+      div.className = 'check-item' + (isChecked ? ' checked' : '');
+      div.id = 'wrap_' + item.id;
+
+      const progText = prog.done > 0 || isChecked
+        ? `<span class="req-progress${prog.done === prog.total ? ' done' : ''}">${prog.done}/${prog.total} 要件確認</span>`
+        : `<span class="req-progress">📋 ${prog.total}項目の算定要件</span>`;
+
+      const subItems = item.reqs.map((req, i) => {
+        const rk = reqKey(item.id, i);
+        return `<label class="sub-check-item ${ins}${saved[rk] ? ' req-done' : ''}" id="sub_${rk}">
+          <input type="checkbox" id="${rk}" ${saved[rk] ? 'checked' : ''} onchange="toggleReq('${item.id}',${i},this)">
+          <span class="sub-check-label">${req}</span>
+        </label>`;
+      }).join('');
+
+      div.innerHTML = `
+        <div class="check-item-head">
+          <input type="checkbox" id="${item.id}" ${isChecked ? 'checked' : ''} onchange="toggleCheck('${item.id}',this)">
+          <div class="check-label">
+            <strong>${item.label}</strong>
+            <span class="check-amount">${item.amount}</span>
+            <div>${progText}</div>
+          </div>
+          <button class="check-expand-btn${saved['open_'+item.id] ? ' open' : ''}" onclick="toggleExpand('${item.id}',this)" title="算定要件を確認">
+            ${saved['open_'+item.id] ? '▲ 閉じる' : '▼ 算定要件'}
+          </button>
+        </div>
+        <div class="check-reqs${saved['open_'+item.id] ? ' open' : ''}" id="reqs_${item.id}">
+          <div class="sub-checklist">${subItems}</div>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  });
+  updateCounter();
+}
+
+function toggleExpand(itemId, btn) {
+  const panel = document.getElementById('reqs_' + itemId);
+  const saved = getSaved();
+  const opening = !panel.classList.contains('open');
+  panel.classList.toggle('open', opening);
+  btn.classList.toggle('open', opening);
+  btn.textContent = opening ? '▲ 閉じる' : '▼ 算定要件';
+  if (opening) saved['open_'+itemId] = true; else delete saved['open_'+itemId];
+  setSaved(saved);
+}
+
+function toggleReq(itemId, idx, el) {
+  const saved = getSaved();
+  const rk = reqKey(itemId, idx);
+  if (el.checked) saved[rk] = true; else delete saved[rk];
+  setSaved(saved);
+
+  const subWrap = document.getElementById('sub_' + rk);
+  if (subWrap) subWrap.classList.toggle('req-done', el.checked);
+
+  // 進捗表示を更新
+  const allItems = [...checkItems.medical, ...checkItems.care];
+  const item = allItems.find(x => x.id === itemId);
+  if (item) {
+    const prog = getReqProgress(item);
+    const wrap = document.getElementById('wrap_' + itemId);
+    if (wrap) {
+      const progEl = wrap.querySelector('.req-progress');
+      if (progEl) {
+        progEl.className = 'req-progress' + (prog.done === prog.total ? ' done' : '');
+        progEl.textContent = `${prog.done}/${prog.total} 要件確認`;
+      }
+    }
+  }
+  updateCounter();
+}
+
+function toggleCheck(id, el) {
+  const saved = getSaved();
+  if (el.checked) saved[id] = true; else delete saved[id];
+  setSaved(saved);
+  el.closest('.check-item').classList.toggle('checked', el.checked);
+  updateCounter();
+}
+
+function updateCounter() {
+  const saved = getSaved();
+  const all = [...checkItems.medical, ...checkItems.care];
+  const checked = all.filter(i => saved[i.id]).length;
+  // 要件確認済みも集計
+  let totalReqs = 0, doneReqs = 0;
+  all.forEach(item => {
+    totalReqs += item.reqs.length;
+    doneReqs += item.reqs.filter((_,i) => saved[reqKey(item.id,i)]).length;
+  });
+  document.getElementById('checkCount').textContent = checked;
+  document.getElementById('checkTotal').textContent = all.length;
+  // 要件の進捗表示
+  const reqEl = document.getElementById('reqProgress');
+  if (reqEl) reqEl.textContent = `算定要件確認 ${doneReqs}/${totalReqs}`;
+}
+
+function resetChecks() {
+  localStorage.removeItem('hkChecks');
+  document.querySelectorAll('.check-item input[type=checkbox]').forEach(el => el.checked = false);
+  document.querySelectorAll('.check-item').forEach(el => el.classList.remove('checked'));
+  document.querySelectorAll('.sub-check-item').forEach(el => el.classList.remove('req-done'));
+  document.querySelectorAll('.check-reqs').forEach(el => el.classList.remove('open'));
+  document.querySelectorAll('.check-expand-btn').forEach(btn => {
+    btn.classList.remove('open');
+    btn.textContent = '▼ 算定要件';
+  });
+  document.querySelectorAll('.req-progress').forEach(el => {
+    el.className = 'req-progress';
+  });
+  // req-progressテキストを更新
+  const allItems = [...checkItems.medical, ...checkItems.care];
+  allItems.forEach(item => {
+    const wrap = document.getElementById('wrap_' + item.id);
+    if (wrap) {
+      const progEl = wrap.querySelector('.req-progress');
+      if (progEl) progEl.textContent = `📋 ${item.reqs.length}項目の算定要件`;
+    }
+  });
+  updateCounter();
+}
+
+// ===== 初期化 =====
+buildCards();
+buildChecklist();
+</script>
+</body>
+</html>
